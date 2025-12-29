@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Charakterakte: Damian Voss | Zirkus Absurdum</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Lato:ital,wght@0,300;0,400;0,700;1,400&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* --- Dunkelmodus (Standard) --- */
+            --primary-dark: #1a0a0a;
+            --primary-red: #8b0000;
+            --accent-gold: #d4af37;
+            --accent-cream: #f5e6c8;
+            --text-light: #f3ebd7; 
+            --text-muted: #c4b59d;
+            --card-bg: rgba(30, 15, 15, 0.95);
+            --border-color: rgba(212, 175, 55, 0.3);
+            --header-gradient: linear-gradient(135deg, rgba(139, 0, 0, 0.25), rgba(30, 15, 15, 0.8));
+            --highlight-bg: rgba(0, 0, 0, 0.3);
+        }
+
+        /* --- Hell-Modus Variablen --- */
+        body.light-mode {
+            --primary-dark: #fdfbf7;
+            --primary-red: #8b0000;
+            --accent-gold: #b08d1e;
+            --accent-cream: #2c1810;
+            --text-light: #1a0a0a;
+            --text-muted: #594a42;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --border-color: rgba(176, 141, 30, 0.4);
+            --header-gradient: linear-gradient(135deg, rgba(139, 0, 0, 0.1), rgba(255, 255, 255, 0.8));
+            --highlight-bg: rgba(240, 235, 220, 0.6);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        
+        body {
+            font-family: 'Lato', Helvetica, Arial, sans-serif;
+            background: var(--primary-dark);
+            color: var(--text-light);
+            min-height: 100vh;
+            line-height: 1.7;
+            transition: background 0.3s ease, color 0.3s ease;
+            padding-bottom: 5rem;
+            font-size: 16px;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: 
+                radial-gradient(ellipse at top, rgba(139, 0, 0, 0.1) 0%, transparent 60%),
+                radial-gradient(ellipse at bottom, rgba(212, 175, 55, 0.05) 0%, transparent 60%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Toggle Button */
+        .theme-toggle {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            background: var(--card-bg);
+            border: 2px solid var(--accent-gold);
+            color: var(--accent-gold);
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.8rem;
+            z-index: 100;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            transition: all 0.2s ease;
+            -webkit-appearance: none; 
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 1rem; }
+        
+        /* --- Header --- */
+        header {
+            text-align: center;
+            padding: 3rem 0 2rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--border-color);
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        .circus-title {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.85rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--accent-gold);
+            margin-bottom: 1rem;
+        }
+        
+        .character-name {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            font-weight: 900;
+            color: var(--accent-cream);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .character-role {
+            font-family: 'Lato', sans-serif;
+            font-size: 1.3rem;
+            font-style: italic;
+            color: var(--primary-red);
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+        }
+        
+        .character-meta {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            letter-spacing: 0.5px;
+        }
+
+        /* --- Collapsible Sections --- */
+        .section {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            margin-bottom: 1rem;
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .section-header {
+            background: var(--header-gradient);
+            padding: 1.25rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer; 
+            border-bottom: 1px solid transparent;
+            transition: background 0.3s ease;
+            -webkit-tap-highlight-color: rgba(0,0,0,0);
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .section.open .section-header {
+            border-bottom: 1px solid var(--border-color);
+            background: rgba(139, 0, 0, 0.1);
+        }
+        
+        .header-content { display: flex; align-items: center; gap: 1rem; pointer-events: none; }
+        .section-icon { font-size: 1.5rem; }
+        
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .toggle-icon {
+            color: var(--accent-gold);
+            font-size: 1.2rem;
+            transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            pointer-events: none;
+        }
+
+        .section.open .toggle-icon { transform: rotate(180deg); }
+        
+        .section-content { 
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out, opacity 0.4s ease, padding 0.4s ease;
+            cursor: auto; 
+        }
+
+        .section.open .section-content {
+            max-height: 5000px; 
+            opacity: 1;
+            padding: 1.5rem;
+        }
+        
+        /* --- Content Styles --- */
+        .essence-box {
+            background: linear-gradient(135deg, rgba(139, 0, 0, 0.2), rgba(212, 175, 55, 0.1));
+            border-left: 4px solid var(--primary-red);
+            padding: 1.5rem;
+            font-size: 1.15rem;
+            font-style: italic;
+            line-height: 1.8;
+            margin: 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .text-content { font-size: 1.05rem; line-height: 1.9; }
+        
+        .trait-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+        }
+        
+        .trait-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--highlight-bg);
+            border-left: 3px solid var(--accent-gold);
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .trait-icon { font-size: 1.3rem; flex-shrink: 0; }
+        .trait-label { font-weight: 700; color: var(--accent-cream); display: block; margin-bottom: 0.25rem; }
+        .trait-desc { font-size: 0.95rem; color: var(--text-muted); }
+        
+        .phrases-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 0.75rem;
+        }
+        
+        .phrase-item {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.85rem;
+            padding: 1rem 1rem 1rem 2rem;
+            background: var(--highlight-bg);
+            border: 1px solid var(--border-color);
+            color: var(--accent-cream);
+            position: relative;
+            border-radius: 4px;
+            letter-spacing: -0.5px;
+            word-break: break-word;
+        }
+        .phrase-item::before { content: '»'; position: absolute; left: 0.75rem; color: var(--accent-gold); font-weight: bold; }
+        
+        .relationship-item {
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+            background: var(--highlight-bg);
+            border: 1px solid var(--border-color);
+            display: grid;
+            grid-template-columns: 150px 1fr;
+            gap: 1rem;
+            border-radius: 4px;
+        }
+        .relationship-name {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--accent-gold);
+            border-right: 1px solid var(--border-color);
+            padding-right: 1rem;
+        }
+        .relationship-role {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            display: block;
+            margin-top: 0.25rem;
+            letter-spacing: 0.5px;
+        }
+        
+        .mission-box {
+            background: rgba(139, 0, 0, 0.08);
+            border: 1px solid rgba(139, 0, 0, 0.3);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 4px;
+        }
+        .mission-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary-red);
+            margin-bottom: 0.5rem;
+        }
+        .mission-subtitle {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--accent-gold);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+        .mission-list { list-style: none; padding-left: 0; }
+        .mission-list li { padding: 0.3rem 0 0.3rem 1.5rem; position: relative; }
+        .mission-list li::before { content: '◆'; position: absolute; left: 0; color: var(--accent-gold); font-size: 0.7rem; }
+        
+        /* Internal Secrets (Nested Accordion) */
+        .secret-box {
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.2), rgba(139, 0, 0, 0.05));
+            border: 1px solid var(--border-color);
+            margin-bottom: 0.75rem;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .secret-inner-header {
+            padding: 1rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.03);
+            transition: background 0.2s;
+            -webkit-tap-highlight-color: rgba(0,0,0,0);
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        .secret-inner-header:hover { background: rgba(255, 255, 255, 0.07); }
+        .secret-number {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            pointer-events: none;
+        }
+        .secret-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--accent-cream);
+            margin-top: 0.25rem;
+            pointer-events: none;
+        }
+        .secret-inner-content {
+            display: none;
+            padding: 1.25rem;
+            border-top: 1px solid var(--border-color);
+            background: rgba(0, 0, 0, 0.2);
+            cursor: auto; 
+        }
+        .secret-box.active .secret-inner-content { display: block; animation: slideDown 0.3s ease; }
+        .secret-box.active .secret-toggle-icon { transform: rotate(180deg); }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; } to { opacity: 1; }
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.15), rgba(139, 0, 0, 0.1));
+            border: 1px solid var(--accent-gold);
+            padding: 1.5rem;
+            text-align: center;
+            border-radius: 4px;
+        }
+        .highlight-box p { font-size: 1.1rem; font-style: italic; line-height: 1.8; }
+        
+        .play-tips { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+        .play-tip { display: flex; gap: 0.75rem; padding: 0.75rem; background: var(--highlight-bg); border-radius: 4px; align-items: center; }
+        .play-tip-icon { color: var(--accent-gold); font-size: 1.2rem; }
+        
+        .improv-example {
+            background: var(--highlight-bg);
+            padding: 1rem 1.25rem;
+            margin-bottom: 1rem;
+            border-left: 3px solid var(--primary-red);
+        }
+        .improv-question { font-style: italic; color: var(--text-muted); margin-bottom: 0.5rem; }
+        .improv-answer { color: var(--accent-cream); }
+        .improv-answer::before { content: '→ '; color: var(--accent-gold); }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+            border-top: 1px solid var(--border-color);
+        }
+        .footer-circus {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+            margin-bottom: 0.5rem;
+        }
+        .footer-tagline {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 600px) {
+            .relationship-item { grid-template-columns: 1fr; }
+            .relationship-name { border-right: none; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">☀️ Hell</button>
+
+    <div class="container">
+        <header>
+            <div class="circus-title">🎪 Zirkus Absurdum – Charakterakte 🎪</div>
+            <h1 class="character-name">Damian Voss</h1>
+            <p class="character-role">Hütchenspieler & Schatten-Finanzminister</p>
+            <div class="character-meta">
+                <span>📅 32 Jahre</span>
+                <span>⏱️ ~2 Jahre im Zirkus</span>
+            </div>
+        </header>
+
+        <div class="section">
+            <div class="section-header" onclick="">
+                <div class="header-content">
+                    <span class="section-icon">🧠</span>
+                    <h2 class="section-title">Deine persönliche Essenz</h2>
+                </div>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="essence-box">
+                    Damian ist ein charmanter Betrüger im freien Fall: Er wirkt wie jemand, der immer alles unter Kontrolle hat – Smoking, Sonnenbrille, Sprüche, dieses „Ich regel das“-Lächeln. In Wahrheit ist er ein Mann, der seit Jahren nur noch durchkommt, weil er schneller lügt als andere denken können. Er verkauft Träume, weil er keine Realität mehr hat. Und er nutzt jede Krise als Chance, weil er längst weiß: Wenn er einmal stehenbleibt, holt ihn jemand ein.
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header" onclick="">
+                <div class="header-content">
+                    <span class="section-icon">📜</span>
+                    <h2 class="section-title">Deine Geschichte</h2>
+                </div>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <p class="text-content">
+                    Damian ist der Sohn eines bankrotten Gebrauchtwagenhändlers, der ihm beibrachte: Hauptsache es glänzt – und wenn’s innen fault, redest du einfach besser. Mit 19 verballerte er das letzte Familiengeld im Casino, mit 29 schuldete er der Mafia („Der Mann mit den goldenen Ringen“) Geld, das er nicht hatte.
+                </p>
+                <p class="text-content" style="margin-top: 1rem;">
+                    Valentin nahm ihn auf, weil er bar zahlte und keine Fragen stellte. Im Zirkus perfektionierte Damian sein Handwerk: Offiziell als Hütchenspieler, inoffiziell als Mann für dreckige Finanz-Jobs – gefälschte Tickets, ungedeckte Schecks und VIP-Pässe für Klos. 
+                </p>
+                <p class="text-content" style="margin-top: 1rem;">
+                    Doch die Schulden holten ihn ein. Er hat den Zirkus heimlich mit gefälschten Papieren an die Mafia verkauft. Die Übergabe sollte heute sein. Valentin fand es heraus und drohte, ihn auszuliefern. Aus Betrug wurde für ihn eine nackte Überlebensfrage.
+                </p>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header" onclick="">
+                <div class="header-content">
+                    <span class="section-icon">⚡</span>
+                    <h2 class="section-title">Emotionales Profil</h2>
+                </div>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="trait-grid">
+                    <div class="trait-item">
+                        <span class="trait-icon">✨</span>
+                        <div><span class="trait-label">Charmant & Witzig</span><span class="trait-desc">Glaubt, Charme macht unverwundbar. Seine Rüstung gegen die Welt.</span></div>
+                    </div>
+                    <div class="trait-item">
+                        <span class="trait-icon">🤥</span>
+                        <div><span class="trait-label">Chronischer Lügner</span><span class="trait-desc">Lügt sogar unnötig, weil sich die Wahrheit wie eine offene Wunde anfühlt.</span></div>
+                    </div>
+                    <div class="trait-item">
+                        <span class="trait-icon">😵</span>
+                        <div><span class="trait-label">Confusion Hacking</span><span class="trait-desc">Macht Menschen mit Fachjargon und Nonsens weich, bis sie aufgeben.</span></div>
+                    </div>
+                    <div class="trait-item">
+                        <span class="trait-icon">🦈</span>
+                        <div><span class="trait-label">Opportunist</span><span class="trait-desc">Jede Katastrophe ist für ihn zuerst ein Markt und eine Chance.</span></div>
+                    </div>
+                    <div class="trait-item">
+                        <span class="trait-icon">🕶️</span>
+                        <div><span class="trait-label">Eitel & Paranoid</span><span class="trait-desc">Sonnenbrille drinnen, immer geschniegelt, immer Fluchtwege scannend.</span></div>
+                    </div>
+                    <div class="trait-item">
+                        <span class="trait-icon">💸</span>
+                        <div><span class="trait-label">Massiv verschuldet</span><span class="trait-desc">Nicht bei der Bank, sondern bei Leuten, die Knochen brechen.</span></div>
+                    </div>
+                    <div class="trait-item">
+                        <span class="trait-icon">🏃</span>
+                        <div><span class="trait-label">Fluchtreflex</span><span class="trait-desc">Wenn Gefahr den Raum betritt, ist er plötzlich weg.</span></div>
+                    </div>
+                    <div class="trait-item">
+                        <span class="trait-icon">❤️</span>
+                        <div><span class="trait-label">Liebesbindung</span><span class="trait-desc">Celeste ist sein einziger echter Punkt – und seine größte Schwäche.</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header" onclick="">
+                <div class="header-content">
+                    <span class="section-icon">🗣️</span>
+                    <h2 class="section-title">Deine Vorstellung</h2>
+                </div>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <p style="margin-bottom: 1rem; color: var(--accent-gold); font-weight: bold;">Das könntest du über dich in der ersten Runde sagen:</p>
+                <div class="essence-box" style="margin-bottom: 1rem; border-left-color: var(--accent-gold);">
+                    „Ich bin Damian Voss, Hütchenspieler. Ich verkaufe dir Glück unter einem Plastikbecher – und du wirst mir danach noch danken. Ich sehe Chancen, wo andere Panik kriegen. Und glaub mir: Heute gibt’s hier mehr Chancen als dir lieb ist. Wenn du Geld brauchst, wenn du eine Lösung brauchst, wenn du willst, dass ein Problem verschwindet… dann redest du mit mir. Und wenn du mir im Weg stehst – dann lernst du, wie schnell so ein Hütchen wandern kann.“
+                </div>
+                <p style="margin-bottom: 1rem; font-style: italic; color: var(--text-muted); font-size: 0.9rem;">
+                    Souverän, flüssig, nah dran. Lächeln wie bei einem Deal. Die Sonnenbrille bleibt auf. Wenn’s gefährlich wird: erst labern, dann drehen, dann verschwinden.
+                </p>
+                <p style="margin-top: 1rem;"><strong>Zusätzliche Hinweise:</strong></p>
+                <ul class="mission-list" style="margin-top: 0.5rem;">
+                    <li>Stelle dich klar als "Hütchenspieler" vor</li>
+                    <li>Lass durchscheinen, dass du auch "intern Dinge regelst"</li>
+                    <li>Deute Verbindungen zur Mafia nur an, packe nicht aus</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header" onclick="">
+                <div class="header-content">
+                    <span class="section-icon">🔐</span>
+                    <h2 class="section-title">Deine 5 Geheimnisse</h2>
+                </div>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <p style="margin-bottom: 1rem; font-style: italic; opacity: 0.8;">Klicke auf die einzelnen Geheimnisse, um sie zu lesen:</p>
+
+                <div class="secret-box">
+                    <div class="secret-inner-header" onclick="">
+                        <div>
+                            <div class="secret-number">Geheimnis 1 – Das Mordmotiv</div>
+                            <div class="secret-title">„Der Zirkus-Hehler“</div>
+                        </div>
+                        <span class="toggle-icon secret-toggle-icon">▼</span>
+                    </div>
+                    <div class="secret-inner-content">
+                        <p>Du hast den Zirkus mit gefälschten Eigentümer-Papieren an die lokale Mafia verkauft. In deinen Dokumenten bist du der Boss, Valentin nur „Angestellter“. Die Übergabe sollte heute Abend stattfinden, um deine Schulden zu tilgen.</p>
+                        <p><strong>Der Konflikt:</strong> Valentin zitierte dich morgens zu sich. Er wusste Bescheid und kündigte an, dich an die Mafia zu verpfeifen. Du wusstest sofort: Das bedeutet nicht Gefängnis, das bedeutet Folter und Tod. Also Säurefass.</p>
+                        <p><strong>Dein Motiv:</strong> Du brauchst keine Wut, kein Drama, keinen Hass – nur diese eine kalte Rechnung: Solange Valentin lebt und den Mund aufmacht, bist du erledigt. Wenn Valentin still bleibt, kannst du überleben. Und genau an dieser Kante hängt alles: Ob du „nur“ versucht hast, ihn zu stoppen – oder ob du ihn endgültig zum Schweigen gebracht hast..</p>
+                    </div>
+                </div>
+
+                <div class="secret-box">
+                    <div class="secret-inner-header" onclick="">
+                        <div>
+                            <div class="secret-number">Geheimnis 2 – Das Ablenkungsgeheimnis</div>
+                            <div class="secret-title">„Die spontane Erbschaft“</div>
+                        </div>
+                        <span class="toggle-icon secret-toggle-icon">▼</span>
+                    </div>
+                    <div class="secret-inner-content">
+                        <p>Du hast die Leiche schon vor den anderen entdeckt, als du eigentlich nur etwas zu Essen suchtest. Du sahst den rosa Kokon und hast sofort geschaltet. Du hast auf einer billigen Serviette ein improvisiertes „Testament“ gefälscht (mit Valentins Unterschrift), das dir Vorteile verschafft, und es in der Nähe fallen lassen.</p>
+                        <p>Du bist danach rausgegangen und hast im Foyer „Arbeit“ simuliert, während du innerlich schon deine Gewinne zählst. Du wartest nur darauf, dass jemand das Papier findet.</p>
+                    </div>
+                </div>
+
+                <div class="secret-box">
+                    <div class="secret-inner-header" onclick="">
+                        <div>
+                            <div class="secret-number">Geheimnis 3 – Das peinliche Geheimnis</div>
+                            <div class="secret-title">„Patient Null – das Biotop im Plüsch“</div>
+                        </div>
+                        <span class="toggle-icon secret-toggle-icon">▼</span>
+                    </div>
+                    <div class="secret-inner-content">
+                        <p>Dein Morgen beginnt nicht mit Kaffee, sondern mit bestialischem Jucken. Du hast extremen, ansteckenden Fußilz. Deshalb trägst du riesige <strong>Plüsch-Hausschuhe</strong> zum feinen Anzug und behauptest, das sei „High Fashion“. In Wahrheit erträgst du keine festen Schuhe und hast panische Angst, dass jemand deine Füße sieht.</p>
+                        <p>Wenn das rauskommt, ist der Mythos vom coolen, unantastbaren Damian sofort zerstört.</p>
+                    </div>
+                </div>
+
+                <div class="secret-box">
+                    <div class="secret-inner-header" onclick="">
+                        <div>
+                            <div class="secret-number">Geheimnis 4 – Kleines persönliches Geheimnis A</div>
+                            <div class="secret-title">„Die verbale Narkose“</div>
+                        </div>
+                        <span class="toggle-icon secret-toggle-icon">▼</span>
+                    </div>
+                    <div class="secret-inner-content">
+                        <p>Alle halten dich für einen Fingerfertigkeits-Künstler. In Wahrheit sind deine Finger gar nicht so schnell. Du gewinnst beim Hütchenspiel nur, weil du die Leute mit Finanz-Jargon, Komplimenten und absurden Fragen in einen „mentalen Nebel“ redest. Sie klinken geistig kurz aus – und genau dann nimmst du ihr Geld.</p>
+                        <p>Du bist kein Magier, du bist ein Hypnotiseur der Gier.</p>
+                    </div>
+                </div>
+
+                <div class="secret-box">
+                    <div class="secret-inner-header" onclick="">
+                        <div>
+                            <div class="secret-number">Geheimnis 5 – Kleines persönliches Geheimnis B</div>
+                            <div class="secret-title">„Das Veilchen der Wahrheit“</div>
+                        </div>
+                        <span class="toggle-icon secret-toggle-icon">▼</span>
+                    </div>
+                    <div class="secret-inner-content">
+                        <p>Du trägst drinnen konsequent eine Sonnenbrille. Nicht nur aus Eitelkeit, sondern als Rüstung.</p>
+                        <p><strong>Der Grund:</strong> Du hast ein massives blaues Auge. „Der Mann mit den goldenen Ringen“ hat dir gestern eine letzte körperliche Warnung verpasst.</p>
+                        <p>Du schiebst die Brille manchmal minimal hoch, um dein Auge zu kühlen, aber nie so weit, dass man das Veilchen sieht. Es ist der Beweis, dass du nicht nur ein Schwätzer bist, sondern in echter Lebensgefahr schwebst.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header" onclick="">
+                <div class="header-content">
+                    <span class="section-icon">👥</span>
+                    <h2 class="section-title">Deine Beziehungen</h2>
+                </div>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="relationship-item">
+                    <div class="relationship-name">Valentin<span class="relationship-role">Das Opfer (Chef)</span></div>
+                    <p class="relationship-desc">Früher deine Deckung, am Ende dein Richter. Er wusste von deinem Verrat und wollte dich ausliefern. Sein Tod ist eine willkommene Option, um dem Zorn der Mafia zu entkommen.</p>
+                </div>
+                <div class="relationship-item">
+                    <div class="relationship-name">Celeste<span class="relationship-role">Leitung</span></div>
+                    <p class="relationship-desc">Echte Liebe vermischt mit Besitzangst. Sie ist dein einziger Anker zur Menschlichkeit, weshalb du sie fast zwanghaft beschützt. Wer sie angreift, sieht dein wahres, gefährliches Gesicht. Auch wenn sie dich am Tag öfter anschreit als du manchmal zählen kannst.</p>
+                </div>
+                <div class="relationship-item">
+                    <div class="relationship-name">Sera<span class="relationship-role">Porzellanpuppe</span></div>
+                    <p class="relationship-desc">Bei ihr musst du weniger performen, weil sie ohnehin alles merkt. Du fürchtest ihre Stille und Beobachtungsgabe, respektierst sie aber als stille Mitwisserin, die irgendwie eh jedes Geheimnis kennt.</p>
+                </div>
+                <div class="relationship-item">
+                    <div class="relationship-name">Saphira<span class="relationship-role">Chaos-Entertainerin</span></div>
+                    <p class="relationship-desc">Deine Rauchkumpanin und nützliche Ablenkungsmaschine. Ihr teilt einen Zynismus gegenüber der Welt, aber wenn es hart auf hart kommt, würdest du sie opfern. Manchmal ist sie dir echt schon nützlich gewesen.</p>
+                </div>
+                <div class="relationship-item">
+                    <div class="relationship-name">Malik<span class="relationship-role">Mentalist</span></div>
+                    <p class="relationship-desc">"Einer von deiner Sorte", aber mit Technik statt Charme. Du misstraust ihm zutiefst, weil digitale Spuren schwerer zu leugnen sind als Worte. Du hast ihm aber auch schon einen gefälschten Führerschein besorgt, das ist euer kleines Geheimnis.</p>
+                </div>
+                <div class="relationship-item">
+                    <div class="relationship-name">Ruben<span class="relationship-role">Fakir</span></div>
+                    <p class="relationship-desc">Du magst ihn, weil er keine Fragen stellt und nicht bohrt. Seine Ruhe ist das genaue Gegenteil deiner inneren Panik, was ihn zur angenehmen Gesellschaft macht. Manchmal würdest du dich gerne tot stellen können, so wie er. Irgendwo bewunderst du ihn. Nach außen hin tust du aber so, als fändest du ihn komisch.</p>
+                </div>
+                <div class="relationship-item">
+                    <div class="relationship-name">Jasper<span class="relationship-role">Bauchredner</span></div>
+                    <p class="relationship-desc">Dein natürlicher Feind und ein wandelnder Lügendetektor. Du hast Angst vor seinem Gerechtigkeitssinn, weshalb du ihn präventiv lächerlich machst, um ihn unglaubwürdig wirken zu lassen.</p>
+                </div>
+                <div class="relationship-item">
+                    <div class="relationship-name">Lena<span class="relationship-role">Stuntfrau</span></div>
+                    <p class="relationship-desc">Respekt gemischt mit Abneigung. Sie ist zu direkt und zu kompetent, was deine Fassade gefährdet. Du gehst ihr aus dem Weg, um nicht entlarvt zu werden. Aber du hast das Gefühl, dass auch sie etwas verbirgt. Egal. Du magst sie nicht, auch weil sie ab und zu bei Celeste (also auch bei dir) abhängt.</p>
+                </div>
+                <div class="relationship-item">
+                    <div class="relationship-name">Silas<span class="relationship-role">Clown</span></div>
+                    <p class="relationship-desc">Süß, harmlos und extrem praktisch für Ablenkungen. Du nutzt seine Verrücktheit als Nebelwand und übst heimlich deine Fälscherkünste an seiner Unterschrift. Er denkt eh, er wird überwacht. Dazu hast du vielleicht auch schon ab und an deinen Teil beigetragen. Er denkt du bist ein Magier, was dir immer mal wieder nützlich war, wenn du einen Gefallen eingefordert hast.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header" onclick="">
+                <div class="header-content">
+                    <span class="section-icon">🎯</span>
+                    <h2 class="section-title">Deine Missionen</h2>
+                </div>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="mission-box">
+                    <div class="mission-title">📢 Startmission: „Investment-Pitch“</div>
+                    <div class="mission-subtitle">In den ersten 20 Minuten</div>
+                    <p><strong>Aufgabe:</strong> Verkaufe mindestens 2 Personen etwas völlig Wertloses (Stift, Glas Wasser, Luft, Serviette).</p>
+                    <p style="margin-top: 1rem;"><strong>Stil:</strong> Nutze nur absurden Finanz-Jargon („Disruptives Asset“, „Antizyklische Rendite“).</p>
+                    <p style="margin-top: 1rem;"><strong>Ziel:</strong> Dein Gegenüber soll verwirrt sein, sich aber trotzdem auf den Deal einlassen.</p>
+                </div>
+
+                <div class="mission-box">
+                    <div class="mission-title">🏃 Dauermission: „Der Unsichtbare“</div>
+                    <div class="mission-subtitle">Mindestens 2x pro Runde</div>
+                    <p><strong>Aufgabe:</strong> Wenn jemand, den du nicht magst, den Raum betritt oder ein heikles Thema fällt (Mafia, Eigentum, Polizei), verschwinde abrupt oder verstecke dich hinter einer Person/ einem Stuhl.</p>
+                    <p style="margin-top: 1rem;"><strong>Standard-Ausrede:</strong> „Ich muss kurz… geschäftlich telefonieren.“ oder „Das ist komplexe Finanztheorie, versteht ihr nicht.“</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header" onclick="">
+                <div class="header-content">
+                    <span class="section-icon">💬</span>
+                    <h2 class="section-title">Standard-Sätze</h2>
+                </div>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <p style="margin-bottom: 1rem; color: var(--text-muted); font-style: italic;">Hustler-Sprech & Ausweich-Manöver:</p>
+                <div class="phrases-grid">
+                    <div class="phrase-item">Die Zahlen lügen nicht, mein Freund.</div>
+                    <div class="phrase-item">Das ist ein absolut sicheres Investment.</div>
+                    <div class="phrase-item">Ich regel das. Gib mir nur kurz ’nen Fuffi.</div>
+                    <div class="phrase-item">Antizyklische Rendite bei Null Risiko.</div>
+                    <div class="phrase-item">Das sind keine Schulden, das ist Leverage.</div>
+                    <div class="phrase-item">Ich muss kurz weg… geschäftlich telefonieren.</div>
+                    <div class="phrase-item">Nicht jetzt. Später. Wenn du’s aushältst.</div>
+                    <div class="phrase-item">Disruptives Asset, limitierte Chance!</div>
+                    <div class="phrase-item">Das sind Investoren. Stille Teilhaber.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header" onclick="">
+                <div class="header-content">
+                    <span class="section-icon">🎭</span>
+                    <h2 class="section-title">Wie du spielst</h2>
+                </div>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <p style="margin-bottom: 1.5rem; font-size: 1.1rem;">Du redest, um nicht zu sterben. Wenn du still wirst, bist du kurz vor der Panik.</p>
+                <div class="play-tips">
+                    <div class="play-tip"><span class="play-tip-icon">🤥</span><span>In diesem Spiel darfst du nur Lügen, wenn du der Mörder/Komplize bist. Sonst musst du heute bei der Wahrheit bleiben..</span></div>
+                    <div class="play-tip"><span class="play-tip-icon">🤝</span><span>Wenn dich jemand festnagelt: Biete einen Deal an, erkläre nichts.</span></div>
+                    <div class="play-tip"><span class="play-tip-icon">🚫</span><span>Meide Jasper. Er ist dein natürlicher Feind.</span></div>
+                    <div class="play-tip"><span class="play-tip-icon">🕶️</span><span>Lass die Sonnenbrille auf. Sie ist dein Schutzschild.</span></div>
+                    <div class="play-tip"><span class="play-tip-icon">😡</span><span>Celeste ist dein Trigger. Wer sie angreift, sieht dein echtes Gesicht.</span></div>
+                    <div class="play-tip"><span class="play-tip-icon">💨</span><span>Verschwinden ist Pflicht. Flucht ist deine Routine.</span></div>
+                </div>
+                <p style="margin-top: 1.5rem; font-weight: 600; color: var(--accent-gold);">Übergeordnetes Ziel: Die Eigentums-/Mafia-Story unter Kontrolle behalten und nicht als Hauptverdächtiger enden.</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header" onclick="">
+                <div class="header-content">
+                    <span class="section-icon">💡</span>
+                    <h2 class="section-title">Improvisationsregeln</h2>
+                </div>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="highlight-box" style="margin-bottom: 1.5rem;">
+                    <p><strong>Regel bei Konfrontation:</strong> Nicht rechtfertigen. Nicht auspacken. Mache ein Gegenangebot.</p>
+                </div>
+                <div class="improv-example">
+                    <div class="improv-question">„Warum warst du bei der Leiche?“</div>
+                    <div class="improv-answer">„Weil ich hier der Einzige bin, der einen kühlen Kopf hat. Jemand musste doch den Überblick behalten.“</div>
+                </div>
+                <div class="improv-example">
+                    <div class="improv-question">„Was hast du auf die Serviette geschrieben?“</div>
+                    <div class="improv-answer">„Beweise. Du solltest froh sein, dass hier wenigstens einer mitdenkt.“</div>
+                </div>
+                <div class="improv-example">
+                    <div class="improv-question">„Wem schuldest du Geld?“</div>
+                    <div class="improv-answer">„Niemandem, der dich betrifft. Kümmere dich um deinen Kram.“</div>
+                </div>
+                <div class="improv-example">
+                    <div class="improv-question">„Warum verschwindest du ständig?“</div>
+                    <div class="improv-answer">„Weil ich arbeite, während ihr schreit. Kapital schläft nie.“</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header" onclick="">
+                <div class="header-content">
+                    <span class="section-icon">⭐</span>
+                    <h2 class="section-title">Final Reminder</h2>
+                </div>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="highlight-box">
+                    <p>Damian ist ein Hustler, ja – aber vor allem ist er ein Mensch, der zu lange auf Lügen überlebt hat. Er ist geschniegelt, weil er sich sonst schämt. Er ist witzig, weil Angst sonst sichtbar wäre.</p>
+                    <p style="margin-top: 1rem;">Er ist gefährlich, weil er gelernt hat: <strong>Wenn du zwischen Moral und einem Säurefass wählen musst, nimmst du nicht die Moral.</strong></p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <div class="footer-circus">🎪 Zirkus Absurdum 🎪</div>
+            <div class="footer-tagline">Das Krimi-Dinner wartet auf dich</div>
+        </footer>
+    </div>
+
+    <script>
+        // SCRIPT FÜR INTERAKTIVITÄT
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            document.addEventListener('click', function(e) {
+
+                // 1. Check: Wurde ein Haupt-Section-Header geklickt?
+                const sectionHeader = e.target.closest('.section-header');
+                
+                // 2. Check: Wurde ein Geheimnis-Header geklickt?
+                const secretHeader = e.target.closest('.secret-inner-header');
+
+                // Logik für Geheimnisse (muss vor Sektion kommen)
+                if (secretHeader) {
+                    const box = secretHeader.closest('.secret-box');
+                    if (box) {
+                        box.classList.toggle('active');
+                        e.stopPropagation(); 
+                        return;
+                    }
+                }
+
+                // Logik für Haupt-Sektionen
+                if (sectionHeader) {
+                    const section = sectionHeader.closest('.section');
+                    if (section) {
+                        section.classList.toggle('open');
+                    }
+                }
+            });
+        });
+
+        function toggleTheme() {
+            const body = document.body;
+            const btn = document.getElementById('themeBtn');
+            body.classList.toggle('light-mode');
+
+            if (body.classList.contains('light-mode')) {
+                btn.textContent = '🌙 Dunkel';
+            } else {
+                btn.textContent = '☀️ Hell';
+            }
+        }
+    </script>
+</body>
+</html>
